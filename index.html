@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Funny Age Checker</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: lime;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+#container {
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+
+</head>
+<body>
+
+<div id="container">
+
+    <!-- Age Input -->
+    <div id="inputBox">
+        <h1>Enter Your Age</h1>
+        <input type="number" id="ageInput">
+        <br>
+        <button onclick="startProcess()">Submit</button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingBox" class="hidden">
+        <h2 id="loadingText">Processing...</h2>
+    </div>
+
+    <!-- Result -->
+    <div id="resultBox" class="hidden">
+        <h1 id="resultText"></h1>
+    </div>
+
+</div>
+
+<script>
+
+let age = 0;
+
+function startProcess() {
+    age = document.getElementById("ageInput").value;
+
+    if(age === "") {
+        alert("Enter age first!");
+        return;
+    }
+
+    document.getElementById("inputBox").classList.add("hidden");
+    document.getElementById("loadingBox").classList.remove("hidden");
+
+    fakeLoading();
+}
+
+function fakeLoading() {
+
+    let messages = [
+        "Connecting to NASA 🚀...",
+        "Hacking Google servers 💻...",
+        "Analyzing your DNA 🧬...",
+        "Contacting aliens 👽...",
+        "Finalizing results..."
+    ];
+
+    let i = 0;
+
+    let interval = setInterval(() => {
+        document.getElementById("loadingText").innerText = messages[i];
+        i++;
+
+        if(i >= messages.length) {
+            clearInterval(interval);
+            showResult();
+        }
+
+    }, 1500);
+}
+
+function showResult() {
+    document.getElementById("loadingBox").classList.add("hidden");
+    document.getElementById("resultBox").classList.remove("hidden");
+
+    document.getElementById("resultText").innerText =
+        "😎 Your REAL Age is: " + age;
+}
+
+</script>
+
+</body>
+</html>
